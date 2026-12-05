@@ -76,7 +76,7 @@ export class Environment {
       const key = coralKeys[c.type % coralKeys.length];
       const img = getAsset(key, 0);
       if (img) {
-        const scale = 0.35;
+        const scale = 0.30;
         const iw = img.width * scale;
         const ih = img.height * scale;
         ctx.save();
@@ -109,7 +109,7 @@ export class Environment {
       const key = p.type === 'kelp' ? 'kelp' : 'seaweed';
       const img = getAsset(key, 0);
       if (img) {
-        const s = p.type === 'kelp' ? 0.35 : 0.3;
+        const s = p.type === 'kelp' ? 0.30 : 0.215;
         const sway = Math.sin(t * 1.1 + p.phase) * 3;
         ctx.save();
         ctx.globalAlpha = 0.9;
@@ -127,7 +127,7 @@ export class Environment {
       ctx.save();
       ctx.globalAlpha = 0.85;
       ctx.imageSmoothingEnabled = false;
-      const s = 0.5;
+      const s = 0.375;
       ctx.drawImage(sw, w * 0.82 - sw.width * s / 2, seabedY - sw.height * s + 4, sw.width * s, sw.height * s);
       ctx.restore();
     }
@@ -330,18 +330,18 @@ export class Environment {
     };
     switch (d.type) {
       case 'coral':
-        if (!drawImg('coral_branching', 0.9, 8)) this.drawCoralFormation(ctx, x, y + 8, t, 0, x, 1);
+        if (!drawImg('coral_branching', 0.77, 8)) this.drawCoralFormation(ctx, x, y + 8, t, 0, x, 1);
         break;
       case 'rock':
         if (!drawImg('rock', 0.9, 4)) this.drawRock(ctx, x, y + 4, 16, t, x, 1);
         break;
       case 'treasure':
-        if (!drawImg('treasure', 0.9, 8)) {
+        if (!drawImg('treasure', 1.2, 8)) {
           ctx.fillStyle = '#8d6e63'; ctx.fillRect(x - 14, y - 10, 28, 16);
         }
         break;
       case 'shipwreck':
-        if (!drawImg('shipwreck', 0.9, 10)) {
+        if (!drawImg('shipwreck', 0.675, 10)) {
           ctx.fillStyle = '#5d4037'; ctx.fillRect(x - 30, y - 6, 60, 12);
         }
         break;
@@ -351,10 +351,10 @@ export class Environment {
         }
         break;
       case 'seaweed':
-        if (!drawImg('seaweed', 0.9, 4)) this.drawPlant(ctx, x, y + 4, 40, t, x, 'seaweed', 1);
+        if (!drawImg('seaweed', 0.65, 4)) this.drawPlant(ctx, x, y + 4, 40, t, x, 'seaweed', 1);
         break;
       case 'plant':
-        if (!drawImg('kelp', 0.7, 4)) this.drawPlant(ctx, x, y + 4, 30, t, x, 'plant', 1);
+        if (!drawImg('kelp', 0.6, 4)) this.drawPlant(ctx, x, y + 4, 30, t, x, 'plant', 1);
         break;
     }
   }

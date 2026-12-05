@@ -1,0 +1,1213 @@
+{
+  "status": "fail",
+  "method": "pixel_qa.py: every input PNG is loaded as 8-bit RGBA and measured with codeart_core.qa_pixels (alpha census, exact palette lookup, 4-neighbour outline gaps and L-corners against codeart_core.QA_PIXEL_GATES); optional codeart_core.detect_grid, an anchor bounds check and forge_core.seam_report on the frame loop; each check is valued at the worst frame",
+  "notProven": [
+    "Readability, silhouette and appeal at game scale; look at the review sheet.",
+    "Motion quality, timing and spacing; the onion row and loop seam only flag symptoms.",
+    "That the frames share a registered root; the anchor is only checked to lie inside each canvas."
+  ],
+  "checks": [
+    {
+      "id": "partial_alpha",
+      "status": "pass",
+      "value": 0,
+      "threshold": 0
+    },
+    {
+      "id": "off_palette",
+      "status": "pass",
+      "value": 0,
+      "threshold": 0
+    },
+    {
+      "id": "outline_gaps",
+      "status": "fail",
+      "value": 41,
+      "threshold": 0,
+      "failing": [
+        "coral_brain.png",
+        "coral_branching.png",
+        "coral_seafan.png",
+        "kelp.png",
+        "moorishidol_0.png",
+        "moorishidol_1.png",
+        "seaweed.png",
+        "shell.png"
+      ]
+    },
+    {
+      "id": "l_corners",
+      "status": "fail",
+      "value": 49,
+      "threshold": 10,
+      "failing": [
+        "anemone.png",
+        "coral_branching.png",
+        "coral_seafan.png",
+        "crab_0.png",
+        "crab_1.png",
+        "lionfish_0.png",
+        "lionfish_1.png",
+        "pufferfish_0.png",
+        "pufferfish_1.png"
+      ]
+    },
+    {
+      "id": "same_size",
+      "status": "warn",
+      "value": [
+        [
+          48,
+          38
+        ],
+        [
+          56,
+          116
+        ],
+        [
+          56,
+          144
+        ],
+        [
+          58,
+          30
+        ],
+        [
+          72,
+          50
+        ],
+        [
+          72,
+          60
+        ],
+        [
+          76,
+          38
+        ],
+        [
+          80,
+          48
+        ],
+        [
+          80,
+          64
+        ],
+        [
+          82,
+          86
+        ],
+        [
+          84,
+          44
+        ],
+        [
+          84,
+          46
+        ],
+        [
+          88,
+          46
+        ],
+        [
+          92,
+          46
+        ],
+        [
+          96,
+          46
+        ],
+        [
+          96,
+          58
+        ],
+        [
+          96,
+          64
+        ],
+        [
+          96,
+          82
+        ],
+        [
+          100,
+          46
+        ],
+        [
+          100,
+          60
+        ],
+        [
+          112,
+          112
+        ],
+        [
+          124,
+          76
+        ],
+        [
+          192,
+          112
+        ]
+      ],
+      "threshold": "one canvas size"
+    }
+  ],
+  "inputs": [
+    {
+      "path": "final2/anemone.png",
+      "sha256": "bca98779bbbaadb27e4b04944915481a36c1b33e1f79364fa1d00dbcc73e0ac2",
+      "bytes": 1525
+    },
+    {
+      "path": "final2/angelfish_0.png",
+      "sha256": "8bc655620d0a96b120853fbb98a3742fae4c4e4a858db70b88cbf1c2621327c9",
+      "bytes": 1120
+    },
+    {
+      "path": "final2/angelfish_1.png",
+      "sha256": "7b9e7c300d15e3c4f6682eb4237ef4f52618bc383f9a2446abea1eea883fa8fa",
+      "bytes": 1114
+    },
+    {
+      "path": "final2/bluetang_0.png",
+      "sha256": "cf0b4444bdf53aff227f7205a50a9e1d395968fc7925a3dbbd18e34056067ce3",
+      "bytes": 968
+    },
+    {
+      "path": "final2/bluetang_1.png",
+      "sha256": "08ffe7ed57b3aa7938da24f055fa2dbb66cc61f472c269fb562c182587f3a3ab",
+      "bytes": 959
+    },
+    {
+      "path": "final2/butterflyfish_0.png",
+      "sha256": "604efc012b644b10fa3b4d0e1b7a42b5f462a6bf7fd011781c34b9ef39d65e12",
+      "bytes": 848
+    },
+    {
+      "path": "final2/butterflyfish_1.png",
+      "sha256": "5648f9fa1bbbd5343302fe0c56ffa65a61c6ec028df8c392d825961fc324fe26",
+      "bytes": 863
+    },
+    {
+      "path": "final2/clownfish_0.png",
+      "sha256": "ced276e1cf428bbcfc2f672269632d0dbe7d8d7bcd50b34c901484f87ce58908",
+      "bytes": 1089
+    },
+    {
+      "path": "final2/clownfish_1.png",
+      "sha256": "fe2876f7cfb0f163be02d8d9bee3ae7abdc330538c3c83e166af825b190eba8b",
+      "bytes": 1079
+    },
+    {
+      "path": "final2/coral_brain.png",
+      "sha256": "0dd2492c13ebc334f4f53862d720ae349310d3eddb37e0b3ad6447b07c7e2e60",
+      "bytes": 897
+    },
+    {
+      "path": "final2/coral_branching.png",
+      "sha256": "090ed6f92381f2573b40f0043cef72eefd21639130cedd8952390bf8b9b6e3ee",
+      "bytes": 2064
+    },
+    {
+      "path": "final2/coral_seafan.png",
+      "sha256": "82f3bcf2c9fdce0b575ae8af5b07fbd612806472cc6d4ad2a40e40057a114c34",
+      "bytes": 2738
+    },
+    {
+      "path": "final2/crab_0.png",
+      "sha256": "37159229113f79dffa32cee3cbad0f040362379cd50d6529093621627e2c4ce3",
+      "bytes": 909
+    },
+    {
+      "path": "final2/crab_1.png",
+      "sha256": "2c34415a110a5cdbca88a00d992ff9598c4fddd592a582508b807dd1945dc91b",
+      "bytes": 947
+    },
+    {
+      "path": "final2/exotic_0.png",
+      "sha256": "0809482005cbd25b4e8130ed6c1b45c9ba20aef4cbf1ca07a8192ffe3a992af0",
+      "bytes": 966
+    },
+    {
+      "path": "final2/exotic_1.png",
+      "sha256": "15c1631a7b136f2d7028f2ec0e4d2fc49c022957e9cfe6f9e4d0d0e8e52cba1c",
+      "bytes": 962
+    },
+    {
+      "path": "final2/goldfish_0.png",
+      "sha256": "d19746f2275718a12592a3cb5e4a12279773ba9e2e49f95e6f88da7ee4fbf263",
+      "bytes": 840
+    },
+    {
+      "path": "final2/goldfish_1.png",
+      "sha256": "d19746f2275718a12592a3cb5e4a12279773ba9e2e49f95e6f88da7ee4fbf263",
+      "bytes": 840
+    },
+    {
+      "path": "final2/kelp.png",
+      "sha256": "b9b86e1de2732790edd5feded334d8b6a464bb274c352ce3c5bc5d9ed561d845",
+      "bytes": 1301
+    },
+    {
+      "path": "final2/koi_0.png",
+      "sha256": "46a8a290970755311dd796cffbb33a1aa686851c14aa8a42c667062395bc567c",
+      "bytes": 1002
+    },
+    {
+      "path": "final2/koi_1.png",
+      "sha256": "7bba6944a078bdc3e9afd87fb951a06932c788534a8059764340300f8c1a62d0",
+      "bytes": 1011
+    },
+    {
+      "path": "final2/lionfish_0.png",
+      "sha256": "3ebd060662821ac5be664ab018f32ec60e0fe9c8f4673989fe02f500eef8ecbc",
+      "bytes": 1279
+    },
+    {
+      "path": "final2/lionfish_1.png",
+      "sha256": "b24215c3f817cfca67d46e39b22f01e40248bc2ce5aa104a6c8905dcf63c0554",
+      "bytes": 1305
+    },
+    {
+      "path": "final2/moorishidol_0.png",
+      "sha256": "1dc40831b329b7fdaf2b66119283c2280613583082487f8159f1981c5c111822",
+      "bytes": 1014
+    },
+    {
+      "path": "final2/moorishidol_1.png",
+      "sha256": "e20be405ecb110651bdb3f0c9e30e8fcef5d70773ea35878cc31e037d262c246",
+      "bytes": 994
+    },
+    {
+      "path": "final2/pufferfish_0.png",
+      "sha256": "454c8622520c1ec6f6ad5471298ee1bd8098c435fa3539187089a0b07bb0c1e7",
+      "bytes": 1094
+    },
+    {
+      "path": "final2/pufferfish_1.png",
+      "sha256": "b9e2fc8e44149163ad7969eb4887edf89a5ddae443d61f9876473a958be3dda2",
+      "bytes": 1073
+    },
+    {
+      "path": "final2/rock.png",
+      "sha256": "a0c5c5da29d87f594305f501e415963e55ebedc06e631db1318e933c0add67b6",
+      "bytes": 874
+    },
+    {
+      "path": "final2/royalgramma_0.png",
+      "sha256": "21e6c9dddeda4825ff7a915a3e9d9d4d72c9c2996816b7066e070f24f3e9085c",
+      "bytes": 814
+    },
+    {
+      "path": "final2/royalgramma_1.png",
+      "sha256": "1fa1ece289a4cf350527a27d1d4bea3ccb339014d9072a8b591a81fc5efcff76",
+      "bytes": 817
+    },
+    {
+      "path": "final2/seaweed.png",
+      "sha256": "f66c47b47cecb63f7707ff074609df2415b7dfbb94d18154d80a9fa21fb3a059",
+      "bytes": 887
+    },
+    {
+      "path": "final2/shell.png",
+      "sha256": "0dfec6e9a06df4bbc101a2ac944172a21aa824e8bf0c992cb7293115f9df7215",
+      "bytes": 628
+    },
+    {
+      "path": "final2/shipwreck.png",
+      "sha256": "b9bed9ab6605ac2d882f4ebbbd6efec1a62af556633c96007bb7f34208d33144",
+      "bytes": 1736
+    },
+    {
+      "path": "final2/smallreef_0.png",
+      "sha256": "103877099e2858351991b4003339b6e0c0c0d8442b5dc6847d77028a234f3b5d",
+      "bytes": 521
+    },
+    {
+      "path": "final2/smallreef_1.png",
+      "sha256": "3f7253a2a8077f0d134d717f49a8d8f21161bc6e7d91aa4fc064f1ab40f1a13a",
+      "bytes": 539
+    },
+    {
+      "path": "final2/treasure.png",
+      "sha256": "b231e2f44b3c14f5c36a2bfaa02ab33d6b5b73a55121d63b6b25bcefe934655e",
+      "bytes": 688
+    },
+    {
+      "path": "final2/tropical_0.png",
+      "sha256": "d9f33fd33860500d11a765c8f49fbc62fd37c9e8fb174f4c9ab97cbcf6bfb7b2",
+      "bytes": 802
+    },
+    {
+      "path": "final2/tropical_1.png",
+      "sha256": "7571b60f217b6c248fe1f5806045d2a29e2e1a5cd0c3132f2d22d164dba66d30",
+      "bytes": 799
+    },
+    {
+      "path": "final2/turtle_0.png",
+      "sha256": "85f9cd917c4b8ac0c1a524f2524faebde4a199325c8f9457b3c8e8b1f0bce3ae",
+      "bytes": 1301
+    },
+    {
+      "path": "final2/turtle_1.png",
+      "sha256": "d4f9025921d52825d1fb8391fc350e805923a2aec9187e7942a3b27efe1d67ef",
+      "bytes": 1291
+    },
+    {
+      "path": "palette.json",
+      "sha256": "6c595eee625fd1be91bd7c59c62acfe638be33cc1ef89f55de1461e4b5765890",
+      "bytes": 1030
+    }
+  ],
+  "outputs": [],
+  "tool": {
+    "name": "pixel_qa.py",
+    "version": "0.5.0"
+  },
+  "frames": [
+    {
+      "file": "final2/anemone.png",
+      "size": [
+        96,
+        82
+      ],
+      "source_mode": "RGBA",
+      "visible": 2259,
+      "partial_alpha": 0,
+      "off_palette": 0,
+      "colors": 6,
+      "orphans": 103,
+      "l_corners": 33,
+      "outline_gaps": 0,
+      "bbox": [
+        15,
+        30,
+        81,
+        81
+      ]
+    },
+    {
+      "file": "final2/angelfish_0.png",
+      "size": [
+        82,
+        86
+      ],
+      "source_mode": "RGBA",
+      "visible": 2447,
+      "partial_alpha": 0,
+      "off_palette": 0,
+      "colors": 9,
+      "orphans": 33,
+      "l_corners": 0,
+      "outline_gaps": 0,
+      "bbox": [
+        6,
+        1,
+        64,
+        85
+      ]
+    },
+    {
+      "file": "final2/angelfish_1.png",
+      "size": [
+        82,
+        86
+      ],
+      "source_mode": "RGBA",
+      "visible": 2361,
+      "partial_alpha": 0,
+      "off_palette": 0,
+      "colors": 9,
+      "orphans": 35,
+      "l_corners": 0,
+      "outline_gaps": 0,
+      "bbox": [
+        6,
+        3,
+        64,
+        83
+      ]
+    },
+    {
+      "file": "final2/bluetang_0.png",
+      "size": [
+        92,
+        46
+      ],
+      "source_mode": "RGBA",
+      "visible": 2204,
+      "partial_alpha": 0,
+      "off_palette": 0,
+      "colors": 11,
+      "orphans": 48,
+      "l_corners": 1,
+      "outline_gaps": 0,
+      "bbox": [
+        6,
+        3,
+        87,
+        43
+      ]
+    },
+    {
+      "file": "final2/bluetang_1.png",
+      "size": [
+        92,
+        46
+      ],
+      "source_mode": "RGBA",
+      "visible": 2204,
+      "partial_alpha": 0,
+      "off_palette": 0,
+      "colors": 11,
+      "orphans": 47,
+      "l_corners": 5,
+      "outline_gaps": 0,
+      "bbox": [
+        6,
+        3,
+        87,
+        43
+      ]
+    },
+    {
+      "file": "final2/butterflyfish_0.png",
+      "size": [
+        80,
+        48
+      ],
+      "source_mode": "RGBA",
+      "visible": 1699,
+      "partial_alpha": 0,
+      "off_palette": 0,
+      "colors": 7,
+      "orphans": 56,
+      "l_corners": 0,
+      "outline_gaps": 0,
+      "bbox": [
+        8,
+        4,
+        76,
+        44
+      ]
+    },
+    {
+      "file": "final2/butterflyfish_1.png",
+      "size": [
+        80,
+        48
+      ],
+      "source_mode": "RGBA",
+      "visible": 1702,
+      "partial_alpha": 0,
+      "off_palette": 0,
+      "colors": 7,
+      "orphans": 57,
+      "l_corners": 1,
+      "outline_gaps": 0,
+      "bbox": [
+        8,
+        4,
+        76,
+        44
+      ]
+    },
+    {
+      "file": "final2/clownfish_0.png",
+      "size": [
+        92,
+        46
+      ],
+      "source_mode": "RGBA",
+      "visible": 2033,
+      "partial_alpha": 0,
+      "off_palette": 0,
+      "colors": 9,
+      "orphans": 44,
+      "l_corners": 2,
+      "outline_gaps": 0,
+      "bbox": [
+        6,
+        2,
+        81,
+        45
+      ]
+    },
+    {
+      "file": "final2/clownfish_1.png",
+      "size": [
+        92,
+        46
+      ],
+      "source_mode": "RGBA",
+      "visible": 2036,
+      "partial_alpha": 0,
+      "off_palette": 0,
+      "colors": 9,
+      "orphans": 40,
+      "l_corners": 3,
+      "outline_gaps": 0,
+      "bbox": [
+        6,
+        2,
+        81,
+        45
+      ]
+    },
+    {
+      "file": "final2/coral_brain.png",
+      "size": [
+        96,
+        64
+      ],
+      "source_mode": "RGBA",
+      "visible": 2651,
+      "partial_alpha": 0,
+      "off_palette": 0,
+      "colors": 5,
+      "orphans": 32,
+      "l_corners": 0,
+      "outline_gaps": 41,
+      "bbox": [
+        8,
+        23,
+        89,
+        64
+      ]
+    },
+    {
+      "file": "final2/coral_branching.png",
+      "size": [
+        112,
+        112
+      ],
+      "source_mode": "RGBA",
+      "visible": 2621,
+      "partial_alpha": 0,
+      "off_palette": 0,
+      "colors": 7,
+      "orphans": 196,
+      "l_corners": 14,
+      "outline_gaps": 33,
+      "bbox": [
+        30,
+        21,
+        84,
+        112
+      ]
+    },
+    {
+      "file": "final2/coral_seafan.png",
+      "size": [
+        112,
+        112
+      ],
+      "source_mode": "RGBA",
+      "visible": 4036,
+      "partial_alpha": 0,
+      "off_palette": 0,
+      "colors": 5,
+      "orphans": 301,
+      "l_corners": 49,
+      "outline_gaps": 31,
+      "bbox": [
+        14,
+        22,
+        96,
+        112
+      ]
+    },
+    {
+      "file": "final2/crab_0.png",
+      "size": [
+        72,
+        50
+      ],
+      "source_mode": "RGBA",
+      "visible": 1425,
+      "partial_alpha": 0,
+      "off_palette": 0,
+      "colors": 6,
+      "orphans": 167,
+      "l_corners": 11,
+      "outline_gaps": 0,
+      "bbox": [
+        1,
+        7,
+        67,
+        46
+      ]
+    },
+    {
+      "file": "final2/crab_1.png",
+      "size": [
+        72,
+        50
+      ],
+      "source_mode": "RGBA",
+      "visible": 1443,
+      "partial_alpha": 0,
+      "off_palette": 0,
+      "colors": 6,
+      "orphans": 157,
+      "l_corners": 13,
+      "outline_gaps": 0,
+      "bbox": [
+        1,
+        5,
+        67,
+        46
+      ]
+    },
+    {
+      "file": "final2/exotic_0.png",
+      "size": [
+        88,
+        46
+      ],
+      "source_mode": "RGBA",
+      "visible": 1952,
+      "partial_alpha": 0,
+      "off_palette": 0,
+      "colors": 9,
+      "orphans": 31,
+      "l_corners": 0,
+      "outline_gaps": 0,
+      "bbox": [
+        4,
+        0,
+        74,
+        46
+      ]
+    },
+    {
+      "file": "final2/exotic_1.png",
+      "size": [
+        88,
+        46
+      ],
+      "source_mode": "RGBA",
+      "visible": 1954,
+      "partial_alpha": 0,
+      "off_palette": 0,
+      "colors": 9,
+      "orphans": 33,
+      "l_corners": 0,
+      "outline_gaps": 0,
+      "bbox": [
+        4,
+        0,
+        74,
+        46
+      ]
+    },
+    {
+      "file": "final2/goldfish_0.png",
+      "size": [
+        84,
+        46
+      ],
+      "source_mode": "RGBA",
+      "visible": 1532,
+      "partial_alpha": 0,
+      "off_palette": 0,
+      "colors": 8,
+      "orphans": 92,
+      "l_corners": 2,
+      "outline_gaps": 0,
+      "bbox": [
+        6,
+        3,
+        68,
+        39
+      ]
+    },
+    {
+      "file": "final2/goldfish_1.png",
+      "size": [
+        84,
+        46
+      ],
+      "source_mode": "RGBA",
+      "visible": 1532,
+      "partial_alpha": 0,
+      "off_palette": 0,
+      "colors": 8,
+      "orphans": 92,
+      "l_corners": 2,
+      "outline_gaps": 0,
+      "bbox": [
+        6,
+        3,
+        68,
+        39
+      ]
+    },
+    {
+      "file": "final2/kelp.png",
+      "size": [
+        56,
+        144
+      ],
+      "source_mode": "RGBA",
+      "visible": 1946,
+      "partial_alpha": 0,
+      "off_palette": 0,
+      "colors": 5,
+      "orphans": 67,
+      "l_corners": 9,
+      "outline_gaps": 1,
+      "bbox": [
+        9,
+        2,
+        50,
+        144
+      ]
+    },
+    {
+      "file": "final2/koi_0.png",
+      "size": [
+        100,
+        46
+      ],
+      "source_mode": "RGBA",
+      "visible": 1719,
+      "partial_alpha": 0,
+      "off_palette": 0,
+      "colors": 10,
+      "orphans": 47,
+      "l_corners": 0,
+      "outline_gaps": 0,
+      "bbox": [
+        8,
+        5,
+        89,
+        37
+      ]
+    },
+    {
+      "file": "final2/koi_1.png",
+      "size": [
+        100,
+        46
+      ],
+      "source_mode": "RGBA",
+      "visible": 1723,
+      "partial_alpha": 0,
+      "off_palette": 0,
+      "colors": 10,
+      "orphans": 48,
+      "l_corners": 1,
+      "outline_gaps": 0,
+      "bbox": [
+        8,
+        5,
+        89,
+        37
+      ]
+    },
+    {
+      "file": "final2/lionfish_0.png",
+      "size": [
+        100,
+        60
+      ],
+      "source_mode": "RGBA",
+      "visible": 2481,
+      "partial_alpha": 0,
+      "off_palette": 0,
+      "colors": 9,
+      "orphans": 104,
+      "l_corners": 14,
+      "outline_gaps": 0,
+      "bbox": [
+        5,
+        2,
+        85,
+        58
+      ]
+    },
+    {
+      "file": "final2/lionfish_1.png",
+      "size": [
+        100,
+        60
+      ],
+      "source_mode": "RGBA",
+      "visible": 2481,
+      "partial_alpha": 0,
+      "off_palette": 0,
+      "colors": 9,
+      "orphans": 104,
+      "l_corners": 14,
+      "outline_gaps": 0,
+      "bbox": [
+        5,
+        2,
+        85,
+        58
+      ]
+    },
+    {
+      "file": "final2/moorishidol_0.png",
+      "size": [
+        96,
+        46
+      ],
+      "source_mode": "RGBA",
+      "visible": 1543,
+      "partial_alpha": 0,
+      "off_palette": 0,
+      "colors": 10,
+      "orphans": 48,
+      "l_corners": 3,
+      "outline_gaps": 1,
+      "bbox": [
+        8,
+        0,
+        83,
+        40
+      ]
+    },
+    {
+      "file": "final2/moorishidol_1.png",
+      "size": [
+        96,
+        46
+      ],
+      "source_mode": "RGBA",
+      "visible": 1555,
+      "partial_alpha": 0,
+      "off_palette": 0,
+      "colors": 10,
+      "orphans": 45,
+      "l_corners": 4,
+      "outline_gaps": 8,
+      "bbox": [
+        8,
+        0,
+        83,
+        40
+      ]
+    },
+    {
+      "file": "final2/pufferfish_0.png",
+      "size": [
+        72,
+        60
+      ],
+      "source_mode": "RGBA",
+      "visible": 1748,
+      "partial_alpha": 0,
+      "off_palette": 0,
+      "colors": 11,
+      "orphans": 85,
+      "l_corners": 15,
+      "outline_gaps": 0,
+      "bbox": [
+        2,
+        5,
+        64,
+        54
+      ]
+    },
+    {
+      "file": "final2/pufferfish_1.png",
+      "size": [
+        72,
+        60
+      ],
+      "source_mode": "RGBA",
+      "visible": 1728,
+      "partial_alpha": 0,
+      "off_palette": 0,
+      "colors": 11,
+      "orphans": 89,
+      "l_corners": 13,
+      "outline_gaps": 0,
+      "bbox": [
+        2,
+        5,
+        64,
+        54
+      ]
+    },
+    {
+      "file": "final2/rock.png",
+      "size": [
+        96,
+        58
+      ],
+      "source_mode": "RGBA",
+      "visible": 3495,
+      "partial_alpha": 0,
+      "off_palette": 0,
+      "colors": 7,
+      "orphans": 32,
+      "l_corners": 5,
+      "outline_gaps": 0,
+      "bbox": [
+        2,
+        8,
+        93,
+        58
+      ]
+    },
+    {
+      "file": "final2/royalgramma_0.png",
+      "size": [
+        76,
+        38
+      ],
+      "source_mode": "RGBA",
+      "visible": 1177,
+      "partial_alpha": 0,
+      "off_palette": 0,
+      "colors": 10,
+      "orphans": 25,
+      "l_corners": 1,
+      "outline_gaps": 0,
+      "bbox": [
+        4,
+        4,
+        67,
+        31
+      ]
+    },
+    {
+      "file": "final2/royalgramma_1.png",
+      "size": [
+        76,
+        38
+      ],
+      "source_mode": "RGBA",
+      "visible": 1180,
+      "partial_alpha": 0,
+      "off_palette": 0,
+      "colors": 10,
+      "orphans": 23,
+      "l_corners": 2,
+      "outline_gaps": 0,
+      "bbox": [
+        4,
+        4,
+        67,
+        31
+      ]
+    },
+    {
+      "file": "final2/seaweed.png",
+      "size": [
+        56,
+        116
+      ],
+      "source_mode": "RGBA",
+      "visible": 2806,
+      "partial_alpha": 0,
+      "off_palette": 0,
+      "colors": 5,
+      "orphans": 24,
+      "l_corners": 5,
+      "outline_gaps": 1,
+      "bbox": [
+        3,
+        6,
+        51,
+        116
+      ]
+    },
+    {
+      "file": "final2/shell.png",
+      "size": [
+        48,
+        38
+      ],
+      "source_mode": "RGBA",
+      "visible": 1064,
+      "partial_alpha": 0,
+      "off_palette": 0,
+      "colors": 5,
+      "orphans": 96,
+      "l_corners": 0,
+      "outline_gaps": 35,
+      "bbox": [
+        3,
+        4,
+        45,
+        38
+      ]
+    },
+    {
+      "file": "final2/shipwreck.png",
+      "size": [
+        192,
+        112
+      ],
+      "source_mode": "RGBA",
+      "visible": 7807,
+      "partial_alpha": 0,
+      "off_palette": 0,
+      "colors": 12,
+      "orphans": 47,
+      "l_corners": 9,
+      "outline_gaps": 0,
+      "bbox": [
+        16,
+        3,
+        182,
+        108
+      ]
+    },
+    {
+      "file": "final2/smallreef_0.png",
+      "size": [
+        58,
+        30
+      ],
+      "source_mode": "RGBA",
+      "visible": 582,
+      "partial_alpha": 0,
+      "off_palette": 0,
+      "colors": 11,
+      "orphans": 14,
+      "l_corners": 1,
+      "outline_gaps": 0,
+      "bbox": [
+        9,
+        6,
+        51,
+        25
+      ]
+    },
+    {
+      "file": "final2/smallreef_1.png",
+      "size": [
+        58,
+        30
+      ],
+      "source_mode": "RGBA",
+      "visible": 582,
+      "partial_alpha": 0,
+      "off_palette": 0,
+      "colors": 11,
+      "orphans": 17,
+      "l_corners": 1,
+      "outline_gaps": 0,
+      "bbox": [
+        9,
+        6,
+        51,
+        25
+      ]
+    },
+    {
+      "file": "final2/treasure.png",
+      "size": [
+        80,
+        64
+      ],
+      "source_mode": "RGBA",
+      "visible": 2866,
+      "partial_alpha": 0,
+      "off_palette": 0,
+      "colors": 8,
+      "orphans": 9,
+      "l_corners": 3,
+      "outline_gaps": 0,
+      "bbox": [
+        7,
+        13,
+        74,
+        64
+      ]
+    },
+    {
+      "file": "final2/tropical_0.png",
+      "size": [
+        84,
+        44
+      ],
+      "source_mode": "RGBA",
+      "visible": 1462,
+      "partial_alpha": 0,
+      "off_palette": 0,
+      "colors": 12,
+      "orphans": 39,
+      "l_corners": 0,
+      "outline_gaps": 0,
+      "bbox": [
+        7,
+        5,
+        71,
+        39
+      ]
+    },
+    {
+      "file": "final2/tropical_1.png",
+      "size": [
+        84,
+        44
+      ],
+      "source_mode": "RGBA",
+      "visible": 1465,
+      "partial_alpha": 0,
+      "off_palette": 0,
+      "colors": 12,
+      "orphans": 35,
+      "l_corners": 1,
+      "outline_gaps": 0,
+      "bbox": [
+        7,
+        5,
+        71,
+        39
+      ]
+    },
+    {
+      "file": "final2/turtle_0.png",
+      "size": [
+        124,
+        76
+      ],
+      "source_mode": "RGBA",
+      "visible": 2992,
+      "partial_alpha": 0,
+      "off_palette": 0,
+      "colors": 7,
+      "orphans": 82,
+      "l_corners": 9,
+      "outline_gaps": 0,
+      "bbox": [
+        12,
+        11,
+        113,
+        65
+      ]
+    },
+    {
+      "file": "final2/turtle_1.png",
+      "size": [
+        124,
+        76
+      ],
+      "source_mode": "RGBA",
+      "visible": 3012,
+      "partial_alpha": 0,
+      "off_palette": 0,
+      "colors": 7,
+      "orphans": 75,
+      "l_corners": 10,
+      "outline_gaps": 0,
+      "bbox": [
+        12,
+        11,
+        113,
+        65
+      ]
+    }
+  ],
+  "palette": {
+    "file": "palette.json",
+    "variant": null
+  }
+}
